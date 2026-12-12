@@ -62,6 +62,7 @@ function tainacan_interface_settings_sections() {
 		'filters'       => $s( 'lists', __( 'Filters', 'tainacan-interface' ), __( 'Where the filters panel stays and how it opens', 'tainacan-interface' ), '', 'collection' ),
 		'pagination'    => $s( 'lists', __( 'Pagination', 'tainacan-interface' ), __( 'Items per page and page buttons', 'tainacan-interface' ), '', 'collection' ),
 		'drawer'        => $s( 'lists', __( 'Item preview', 'tainacan-interface' ), __( 'Side panel opened by a click on an item', 'tainacan-interface' ), __( 'The metadata it shows are chosen with "Show in the side drawer" on the form of each metadatum.', 'tainacan-interface' ), 'collection' ),
+		'tblocks'       => $s( 'lists', __( 'Tainacan blocks in pages', 'tainacan-interface' ), __( 'Carousels, lists of items, collections and terms, facets', 'tainacan-interface' ), __( 'The look of the Tainacan blocks placed in pages and posts. These are the defaults of the site; each block can choose another look in the editor (Styles panel of the block), and the classes tt2-ratio-4-3, tt2-fit-contain, tt2-lines-1, tt2-hover-none, tt2-arrows-plain, tt2-radius-round and their siblings, written in "Additional CSS class(es)", change one detail of one block.', 'tainacan-interface' ) ),
 		'item'          => $s( 'item', __( 'Layout and metadata', 'tainacan-interface' ), __( 'Position of the document, look of the metadata, sections', 'tainacan-interface' ), '', 'item' ),
 		'document'      => $s( 'item', __( 'Document and attachments', 'tainacan-interface' ), __( 'Gallery, PDF and file buttons', 'tainacan-interface' ), '', 'item' ),
 		'aside'         => $s( 'item', __( 'Side column', 'tainacan-interface' ), __( 'Ways to keep exploring beside the metadata', 'tainacan-interface' ), __( 'Beside the metadata of the item page: the items related by a Tainacan relationship metadatum and the items with the same term. On small screens the column comes right after the metadata.', 'tainacan-interface' ), 'item' ),
@@ -1024,6 +1025,112 @@ function tainacan_interface_settings_schema() {
 			'choices' => array(
 				'line'     => __( 'A drawing of the kind of file over the Tainacan symbol, in neutral gray, with no text', 'tainacan-interface' ),
 				'original' => __( 'The gray pictures of the Tainacan plugin', 'tainacan-interface' ),
+			),
+		),
+
+		// Tainacan blocks in pages and posts (inc/tainacan-blocks.php).
+		'tblocks_skin'          => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'theme',
+			'label'   => __( 'Look of the blocks', 'tainacan-interface' ),
+			'help'    => __( 'With the look of the plugin, a block still takes the theme look when it chooses one in the editor.', 'tainacan-interface' ),
+			'choices' => array(
+				'theme'    => __( 'The look of the theme', 'tainacan-interface' ),
+				'original' => __( 'The look of the Tainacan plugin', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_card'          => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'card',
+			'label'   => __( 'Items, collections and terms', 'tainacan-interface' ),
+			'help'    => __( 'In the carousels and in the lists in grid. The mosaic keeps its tiles.', 'tainacan-interface' ),
+			'choices' => array(
+				'card'    => __( 'Cards: image and title in a box', 'tainacan-interface' ),
+				'clean'   => __( 'Clean: image with rounded corners and the title below', 'tainacan-interface' ),
+				'overlay' => __( 'Title over the image', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_ratio'         => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'block',
+			'label'   => __( 'Shape of the images', 'tainacan-interface' ),
+			'choices' => array(
+				'block' => __( 'As each block asks (square when "forced square")', 'tainacan-interface' ),
+				'1-1'   => __( 'Square', 'tainacan-interface' ),
+				'4-3'   => __( 'Landscape 4:3', 'tainacan-interface' ),
+				'3-2'   => __( 'Landscape 3:2', 'tainacan-interface' ),
+				'16-9'  => __( 'Wide 16:9', 'tainacan-interface' ),
+				'3-4'   => __( 'Portrait 3:4', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_fit'           => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'cover',
+			'label'   => __( 'Image inside its shape', 'tainacan-interface' ),
+			'help'    => __( 'The whole image suits paintings, maps and documents, which lose meaning when cut.', 'tainacan-interface' ),
+			'choices' => array(
+				'cover'   => __( 'Fill the shape (the edges may be cut)', 'tainacan-interface' ),
+				'contain' => __( 'The whole image, on a soft background', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_lines'         => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => '2',
+			'label'   => __( 'Lines of the titles', 'tainacan-interface' ),
+			'choices' => array(
+				'1' => '1',
+				'2' => '2',
+				'3' => '3',
+			),
+		),
+		'tblocks_hover'         => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'zoom',
+			'label'   => __( 'When the pointer is over an item', 'tainacan-interface' ),
+			'choices' => array(
+				'zoom' => __( 'The image grows a little', 'tainacan-interface' ),
+				'lift' => __( 'The card rises a little', 'tainacan-interface' ),
+				'none' => __( 'Nothing moves', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_radius'        => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'theme',
+			'label'   => __( 'Corners', 'tainacan-interface' ),
+			'choices' => array(
+				'theme'  => __( 'As the rest of the site', 'tainacan-interface' ),
+				'square' => __( 'Straight', 'tainacan-interface' ),
+				'round'  => __( 'Very round', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_arrows'        => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'round',
+			'label'   => __( 'Arrows of the carousels', 'tainacan-interface' ),
+			'choices' => array(
+				'round'  => __( 'White circles with shadow', 'tainacan-interface' ),
+				'accent' => __( 'Circles in the accent color', 'tainacan-interface' ),
+				'plain'  => __( 'Only the arrow, as in the plugin', 'tainacan-interface' ),
+			),
+		),
+		'tblocks_facets'        => array(
+			'section' => 'tblocks',
+			'type'    => 'choice',
+			'default' => 'chips',
+			'label'   => __( 'Facets in cloud or list', 'tainacan-interface' ),
+			'help'    => __( 'The terms or values of a metadatum with the number of items of each one. The facets with images keep the look of the cards.', 'tainacan-interface' ),
+			'choices' => array(
+				'chips'  => __( 'Labels of the same size, with the number in a badge', 'tainacan-interface' ),
+				'cloud'  => __( 'Labels a little bigger where there are more items', 'tainacan-interface' ),
+				'plugin' => __( 'As the plugin draws them', 'tainacan-interface' ),
 			),
 		),
 

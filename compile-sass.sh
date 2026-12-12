@@ -17,5 +17,7 @@ echo "Compiling Sass..."
 npx sass --no-source-map style.scss:../../style.css
 npx cleancss --output ../../style.min.css ../../style.css
 npx sass --no-source-map -s compressed editor-style.scss:../../editor-style.css
+# Tainacan blocks in pages: loaded only where a Tainacan block is (inc/tainacan-blocks.php).
+npx sass --no-source-map -s compressed tainacan-blocks.scss:../css/tainacan-blocks.css
 
 echo "Sass compilation completed."
