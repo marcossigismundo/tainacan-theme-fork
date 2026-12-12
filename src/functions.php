@@ -381,3 +381,5 @@ require get_template_directory() . '/inc/blocksy-import.php';
 require get_template_directory() . '/inc/blocksy-import-page.php';
 require get_template_directory() . '/inc/blocks.php';
 require get_template_directory() . '/inc/tainacan-blocks.php';
+require get_template_directory() . '/inc/ai-kit.php';
+require get_template_directory() . '/inc/ai-kit-page.php';

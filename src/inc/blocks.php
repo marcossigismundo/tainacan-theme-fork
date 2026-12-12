@@ -171,7 +171,7 @@ add_action( 'enqueue_block_assets', 'tainacan_interface_editor_tokens' );
  * The search block of the theme offers the public collections in the editor.
  */
 function tainacan_interface_search_block_data() {
-	// Only id and title: the editor opens often.
+	// Only id and title: the editor opens often, and the context of the kit also reads every metadatum.
 	$collections = array();
 	$posts       = get_posts(
 		array(
