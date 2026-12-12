@@ -974,6 +974,17 @@ function tainacan_interface_settings_schema() {
 			'default' => true,
 			'label'   => __( 'Lists in the largest width of the content', 'tainacan-interface' ),
 		),
+		'placeholder_style'     => array(
+			'section' => 'cards',
+			'type'    => 'choice',
+			'default' => 'line',
+			'label'   => __( 'Picture of what has no image', 'tainacan-interface' ),
+			'help'    => __( 'In place of the thumbnail of items, collections and terms without an image: a drawing of the kind of file (image, audio, video, PDF, text, spreadsheet, presentation, compressed file, 3D model, link).', 'tainacan-interface' ),
+			'choices' => array(
+				'line'     => __( 'A drawing of the kind of file over the Tainacan symbol, in neutral gray, with no text', 'tainacan-interface' ),
+				'original' => __( 'The gray pictures of the Tainacan plugin', 'tainacan-interface' ),
+			),
+		),
 
 		// Item page.
 		'item_layout'           => array(

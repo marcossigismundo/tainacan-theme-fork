@@ -45,6 +45,7 @@ function tainacan_interface_site_picture_keys() {
 		'list_columns',
 		'list_ratio',
 		'list_image',
+		'placeholder_style',
 		'item_chips',
 		'item_labels',
 		'item_columns',
@@ -295,6 +296,27 @@ function tainacan_interface_site_drawing( $key, $choice ) {
 			return $r( 28, 8, 40, 34, 'k o', 2 ) . '<path class="w" d="M32 40 L44 27 L52 34 L58 26 L66 40 Z"/>' . $lines( 28, 48, 40, 1 );
 		case 'list_image:mosaic':
 			return $r( 28, 8, 19, 16, 'c o', 1.5 ) . $r( 49, 8, 19, 16, 'k o', 1.5 ) . $r( 28, 26, 19, 16, 'k o', 1.5 ) . $r( 49, 26, 19, 16, 'c o', 1.5 ) . $lines( 28, 48, 40, 1 );
+
+		case 'placeholder_style:line':
+		case 'placeholder_style:original':
+			$tiles = array(
+				'line'     => array( ' style="fill:#808080;opacity:.1"', ' style="fill:#808080;opacity:.1"', ' style="fill:#808080;opacity:.1"' ),
+				'original' => array( '', '', '' ),
+			);
+			$inks  = array(
+				'line'     => array( ' style="fill:#808080"', ' style="fill:#808080"', ' style="fill:#808080"' ),
+				'original' => array( ' style="fill:#b8bfca"', ' style="fill:#b8bfca"', ' style="fill:#b8bfca"' ),
+			);
+			$out   = '';
+			foreach ( array( 10, 37, 64 ) as $i => $x ) {
+				$out .= $r( $x, 12, 22, 30, 's', 3, $tiles[ $choice ][ $i ] );
+				if ( 'original' === $choice ) {
+					$out .= $r( $x + 6, 21, 10, 10, 's', 1.5, $inks[ $choice ][ $i ] );
+				} else {
+					$out .= $r( $x + 5, 17, 12, 12, 'w', 3.5 ) . $r( $x + 8, 21, 6, 4, 's', 1, $inks[ $choice ][ $i ] ) . $r( $x + 6, 34, 10, 2, 's', 1, $inks[ $choice ][ $i ] );
+				}
+			}
+			return $out;
 
 		case 'item_chips:colored':
 			return $r( 8, 12, 20, 2.4, 'm', 1.2 ) . $r( 34, 9, 18, 8, 'b1 o', 4 ) . $r( 55, 9, 22, 8, 'b2 o', 4 ) . $r( 8, 27, 20, 2.4, 'm', 1.2 ) . $r( 34, 24, 24, 8, 'b3 o', 4 ) . $r( 61, 24, 16, 8, 'b4 o', 4 ) . $r( 8, 42, 20, 2.4, 'm', 1.2 ) . $r( 34, 42, 46, 2.4, 't', 1.2 );

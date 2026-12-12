@@ -79,7 +79,10 @@ if ( have_posts() ) :
 					</a>
 				<?php else : ?>
 					<?php
-					$tainacan_interface_placeholder = get_template_directory_uri() . '/assets/images/thumbnail_placeholder.png';
+					$tainacan_interface_placeholder = function_exists( 'tainacan_interface_item_placeholder' ) ? tainacan_interface_item_placeholder( get_the_ID() ) : '';
+					if ( '' === $tainacan_interface_placeholder ) {
+						$tainacan_interface_placeholder = get_template_directory_uri() . '/assets/images/thumbnail_placeholder.png';
+					}
 					?>
 					<a href="<?php echo esc_url( $tainacan_interface_link ); ?>" style="background-image: url('<?php echo esc_url( tainacan_interface_css_url( $tainacan_interface_placeholder ) ); ?>')" class="grid-item-thumbnail">
 						<img alt="<?php esc_attr_e( 'Thumbnail placeholder', 'tainacan-interface' ); ?>" src="<?php echo esc_url( $tainacan_interface_placeholder ); ?>">
