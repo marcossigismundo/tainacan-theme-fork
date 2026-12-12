@@ -377,5 +377,7 @@ require get_template_directory() . '/inc/terms-explorer.php';
 require get_template_directory() . '/inc/collection-pages.php';
 require get_template_directory() . '/inc/compat.php';
 require get_template_directory() . '/inc/child-theme.php';
+require get_template_directory() . '/inc/blocksy-import.php';
+require get_template_directory() . '/inc/blocksy-import-page.php';
 require get_template_directory() . '/inc/blocks.php';
 require get_template_directory() . '/inc/tainacan-blocks.php';
