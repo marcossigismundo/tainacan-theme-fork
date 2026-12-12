@@ -26,7 +26,7 @@ function tainacan_interface_settings_panels() {
 		'style'  => array( __( 'Style of the site', 'tainacan-interface' ), __( 'Colors, fonts, shapes and buttons of every page', 'tainacan-interface' ), 'art' ),
 		'header' => array( __( 'Header, menu and footer', 'tainacan-interface' ), __( 'Top and bottom of every page, search, breadcrumb and social networks', 'tainacan-interface' ), 'menu-alt3' ),
 		'lists'  => array( __( 'Collections and item lists', 'tainacan-interface' ), __( 'The collections page, the collection header, cards, filters and the item preview', 'tainacan-interface' ), 'grid-view' ),
-		'item'   => array( __( 'Item page', 'tainacan-interface' ), __( 'Layout, metadata, document and related items', 'tainacan-interface' ), 'media-document' ),
+		'item'   => array( __( 'Item page', 'tainacan-interface' ), __( 'Layout, metadata, document, side column and related items', 'tainacan-interface' ), 'media-document' ),
 		'blog'   => array( __( 'Posts and pages', 'tainacan-interface' ), __( 'Top banner, page titles, list of posts, a post and the sidebar', 'tainacan-interface' ), 'admin-post' ),
 	);
 }
@@ -64,6 +64,7 @@ function tainacan_interface_settings_sections() {
 		'drawer'        => $s( 'lists', __( 'Item preview', 'tainacan-interface' ), __( 'Side panel opened by a click on an item', 'tainacan-interface' ), __( 'The metadata it shows are chosen with "Show in the side drawer" on the form of each metadatum.', 'tainacan-interface' ), 'collection' ),
 		'item'          => $s( 'item', __( 'Layout and metadata', 'tainacan-interface' ), __( 'Position of the document, look of the metadata, sections', 'tainacan-interface' ), '', 'item' ),
 		'document'      => $s( 'item', __( 'Document and attachments', 'tainacan-interface' ), __( 'Gallery, PDF and file buttons', 'tainacan-interface' ), '', 'item' ),
+		'aside'         => $s( 'item', __( 'Side column', 'tainacan-interface' ), __( 'Ways to keep exploring beside the metadata', 'tainacan-interface' ), __( 'Beside the metadata of the item page: the items related by a Tainacan relationship metadatum and the items with the same term. On small screens the column comes right after the metadata.', 'tainacan-interface' ), 'item' ),
 		'related'       => $s( 'item', __( 'Related items', 'tainacan-interface' ), __( 'Section at the end of the page', 'tainacan-interface' ), '', 'item' ),
 		'item_nav'      => $s( 'item', __( 'Previous and next item', 'tainacan-interface' ), __( 'Links to the neighbor items of the list', 'tainacan-interface' ), '', 'item' ),
 		'hero'          => $s( 'blog', __( 'Top banner', 'tainacan-interface' ), __( 'Image and title at the top of posts and pages', 'tainacan-interface' ), '', 'blog' ),
@@ -976,6 +977,38 @@ function tainacan_interface_settings_schema() {
 		),
 
 		// Item cards and lists.
+		'card_accent'           => array(
+			'section' => 'cards',
+			'type'    => 'choice',
+			'default' => 'side',
+			'label'   => __( 'Accent of the card title', 'tainacan-interface' ),
+			'choices' => array(
+				'side' => __( 'Bar on the left', 'tainacan-interface' ),
+				'top'  => __( 'Line on top of the card', 'tainacan-interface' ),
+				'none' => __( 'None', 'tainacan-interface' ),
+			),
+		),
+		'card_title_lines'      => array(
+			'section' => 'cards',
+			'type'    => 'choice',
+			'default' => '1',
+			'label'   => __( 'Lines of the card title', 'tainacan-interface' ),
+			'choices' => array(
+				'1' => '1',
+				'2' => '2',
+				'3' => '3',
+			),
+		),
+		'card_hover'            => array(
+			'section' => 'cards',
+			'type'    => 'choice',
+			'default' => 'lift',
+			'label'   => __( 'When the pointer is over a card', 'tainacan-interface' ),
+			'choices' => array(
+				'lift' => __( 'Rise a little', 'tainacan-interface' ),
+				'ring' => __( 'Ring in the accent color', 'tainacan-interface' ),
+			),
+		),
 		'list_full_width'       => array(
 			'section' => 'cards',
 			'type'    => 'bool',
@@ -1649,7 +1682,7 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 
 	// The options that came from the original theme go after the new ones of the
 	// same section; the switch of a feature stays on top of its options.
-	$switches = array( 'tainacan_interface_item_drawer' );
+	$switches = array( 'tainacan_interface_item_drawer', 'tainacan_interface_item_aside' );
 	foreach ( $wp_customize->controls() as $control ) {
 		if ( 0 === strpos( $control->section, 'tainacan_interface_opt_' ) && ! in_array( $control->id, $switches, true ) ) {
 			$control->priority += 200;

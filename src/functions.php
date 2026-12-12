@@ -370,6 +370,8 @@ require get_template_directory() . '/functions/breadcrumb.php';
 require get_template_directory() . '/inc/drawer-metadata-option.php';
 require get_template_directory() . '/inc/item-drawer.php';
 require get_template_directory() . '/inc/item-files.php';
+require get_template_directory() . '/inc/item-highlight.php';
+require get_template_directory() . '/inc/item-aside.php';
 require get_template_directory() . '/inc/placeholders.php';
 require get_template_directory() . '/inc/collection-pages.php';
 require get_template_directory() . '/inc/compat.php';

@@ -1,9 +1,9 @@
 /*
  * Tainacan Interface: new design. Every rule is scoped by
  * body.tt2-modern, and the values are the tokens printed from the settings
- * (inc/design.php). The list rules carry !important because the Tainacan
- * views are Vue components with [data-v-...] selectors, and the Faceted
- * Search block prints its colors inline.
+ * (inc/design.php). The list rules carry !important for the same reason as the
+ * highlight stylesheet: the Tainacan views are Vue components with [data-v-...]
+ * selectors, and the Faceted Search block prints its colors inline.
  */
 
 /* Fonts shipped with the theme (latin subset, from Fontsource, SIL OFL 1.1). The browser downloads
@@ -652,6 +652,39 @@ body.tt2-modern .theme-items-list { background: var(--tt2-surface) !important; b
 	body.tt2-modern.tt2-lists-full.tt2-drawer-open.tt2-drawer-side-left:not(.tt2-drawer-over) #tainacan-items-page { width: calc(100% - var(--tt2-d-width)); margin-right: 0; margin-left: var(--tt2-d-width); }
 }
 
+/* Card title in the accent. */
+body.tt2-skin.tt2-modern .tainacan-card .metadata-title p,
+body.tt2-skin.tt2-modern .tainacan-record .metadata-title p,
+body.tt2-skin.tt2-modern .tainacan-list .metadata-title p,
+body.tt2-skin.tt2-modern .tainacan-masonry-item .metadata-title p {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--tt2-title-lines);
+	overflow: hidden;
+	color: var(--tt2-link, var(--tt2-accent)) !important;
+	font-family: var(--tt2-font-heading) !important;
+	font-size: 0.875em !important;
+	font-weight: var(--tt2-heading-weight-sub) !important;
+	line-height: 1.35 !important;
+	white-space: normal !important;
+}
+body.tt2-skin.tt2-modern.tt2-card-accent-side .tainacan-masonry-container .tainacan-masonry-item .metadata-title { border-top: 0; }
+body.tt2-skin.tt2-modern.tt2-card-accent-side .tainacan-masonry-container .tainacan-masonry-item .metadata-title::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 22%;
+	bottom: 22%;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--tt2-accent);
+}
+body.tt2-skin.tt2-modern.tt2-card-accent-top .tainacan-card,
+body.tt2-skin.tt2-modern.tt2-card-accent-top .tainacan-record,
+body.tt2-skin.tt2-modern.tt2-card-accent-top .tainacan-list { border-top: 3px solid var(--tt2-accent) !important; }
+body.tt2-skin.tt2-modern:is(.tt2-card-accent-top, .tt2-card-accent-none) :is(.tainacan-card, .tainacan-record, .tainacan-list) .metadata-title::before { display: none; }
+body.tt2-skin.tt2-modern.tt2-card-accent-none .tainacan-masonry-item .metadata-title { border-top: 0 !important; }
+
 /*
  * Tablets. Tainacan gives the side filters 20% of the width with 32px inside on each side, and the list
  * at most 80%: on a 820px tablet the filters had 90px for their text, and a panel with a margin pushed the
@@ -675,6 +708,17 @@ body.tt2-modern .theme-items-list { background: var(--tt2-surface) !important; b
 body.tt2-modern .search-control { min-width: 0; }
 body.tt2-modern .search-control > .search-control-item { min-width: 0; max-width: 100%; }
 body.tt2-modern .search-control select { min-width: 0; max-width: 100%; }
+
+/* The list area of Tainacan hides what passes its edges: room above the first row, so the lift and the ring of the pointer are not cut. */
+body.tt2-skin.tt2-modern:is(.tt2-card-hover-lift, .tt2-card-hover-ring) .items-list-area .table-container { padding-top: 6px; }
+body.tt2-skin.tt2-modern.tt2-card-hover-lift :is(.tainacan-card, .tainacan-record, .tainacan-list, .tainacan-masonry-item) { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+body.tt2-skin.tt2-modern.tt2-card-hover-lift :is(.tainacan-card, .tainacan-record, .tainacan-list, .tainacan-masonry-item):hover { transform: translateY(-2px); }
+body.tt2-skin.tt2-modern.tt2-card-hover-ring :is(.tainacan-card, .tainacan-record, .tainacan-list, .tainacan-masonry-item):hover { box-shadow: 0 0 0 2px var(--tt2-accent) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	body.tt2-modern .tt2-collection__link,
+	body.tt2-skin.tt2-modern :is(.tainacan-card, .tainacan-record, .tainacan-list, .tainacan-masonry-item) { transition: none; transform: none !important; }
+}
 
 /* ---------- Item preview ---------- */
 
@@ -747,7 +791,9 @@ body.tt2-modern .search-control select { min-width: 0; max-width: 100%; }
 body.tt2-modern .tt2-item-head { margin-bottom: 22px; }
 body.tt2-modern .tt2-item-head__title { max-width: 26em; margin: 0; color: var(--tt2-ink) !important; font-size: calc(clamp(min(1.625rem, var(--tt2-h1, 44px)), 1.1rem + 1.7vw, var(--tt2-h1, 44px)) * var(--tt2-heading-scale)) !important; font-weight: var(--tt2-heading-weight) !important; line-height: 1.15; letter-spacing: var(--tt2-heading-spacing); text-wrap: balance; }
 body.tt2-modern .tt2-item-head__subtitle { margin: 8px 0 0; color: var(--tt2-muted); font-size: 0.875em; }
-
+body.tt2-modern .tt2-item-head .tt2-item-identity { margin: 8px 0 0; padding: 0; }
+body.tt2-modern .tt2-item-head .tt2-item-identity__collection { display: none; }
+body.tt2-modern .tt2-item-head .tt2-item-identity:not(:has(.tt2-item-identity__number)) { display: none; }
 body.tt2-modern .tt2-item-head .tainacan-edit-item-collection { font-size: 0.8125em; }
 body.tt2-modern .tt2-item-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 body.tt2-modern .tt2-item-head__actions .tt2-share__links { left: 0; transform: none; }
@@ -841,7 +887,7 @@ body.tt2-modern.tt2-chips-colored .s-item-collection--metadata > :nth-child(4n +
 body.tt2-modern.tt2-chips-colored .s-item-collection--metadata > :nth-child(4n) :is(a[data-linkto="term"], .tt2-chip-value) { background: var(--tt2-tint-4); color: var(--tt2-tint-4-ink); }
 
 @media (min-width: 768px) {
-	/* The option wins over the older column options, which are !important. */
+	/* The option wins over the older column options and the side column, which are !important. */
 	body.tt2-modern.tt2-meta-columns-1 .single-item-data-section .single-item-collection .single-item-collection--information .s-item-collection--metadata { column-count: 1 !important; }
 	body.tt2-modern.tt2-meta-columns-2 .single-item-data-section .single-item-collection .single-item-collection--information .s-item-collection--metadata { column-count: 2 !important; column-gap: 32px; }
 	body.tt2-modern.tt2-meta-columns-2 .s-item-collection--metadata > * { break-inside: avoid; }
@@ -849,6 +895,9 @@ body.tt2-modern.tt2-chips-colored .s-item-collection--metadata > :nth-child(4n) 
 
 /* Long text reads in the reading font. */
 body.tt2-modern .s-item-collection--metadata :is(.metadata-type-textarea, .metadata-type-core_description) .tainacan-metadata-value:not(.tt2-chip-value) { font-family: var(--tt2-font-reading); font-size: calc(var(--tt2-meta-value, 1rem) * 1.05); line-height: 1.65; }
+
+/* Keep exploring. */
+body.tt2-modern .tt2-aside { margin-top: 0; border: 1px solid var(--tt2-line); border-radius: var(--tt2-radius); background: color-mix(in srgb, var(--tt2-accent) 3%, var(--tt2-surface)); box-shadow: var(--tt2-shadow); }
 
 /* Previous and next. */
 body.tt2-modern .tainacan-single-post:has(> .title-content-items + *) .title-content-items { color: var(--tt2-ink); font-size: 1.0625em; font-weight: var(--tt2-heading-weight-sub); border-bottom: 0; }

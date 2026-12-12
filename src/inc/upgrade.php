@@ -531,8 +531,8 @@ function tainacan_interface_rename_working_mods( $mods ) {
 }
 
 /**
- * Metadatum option of the 2.x working name ("show in the side drawer") under
- * its 3.0 key. Runs once per site.
+ * Metadatum options of the 2.x working name ("show in the side drawer", "use
+ * to suggest related items") under their 3.0 keys. Runs once per site.
  *
  * @return bool Whether any option was renamed.
  */
@@ -540,7 +540,8 @@ function tainacan_interface_rename_working_meta() {
 	global $wpdb;
 	$renamed = 0;
 	foreach ( array(
-		'tema_tainacan_drawer' => 'tainacan_interface_drawer',
+		'tema_tainacan_drawer'  => 'tainacan_interface_drawer',
+		'tema_tainacan_related' => 'tainacan_interface_related',
 	) as $old => $new ) {
 		// One UPDATE renames every row of a key; the meta API would read and rewrite each metadatum post. Runs once, on the first request of 3.0.
 		$renamed += (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_key = %s WHERE meta_key = %s", $new, $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk rename of a meta key, once per site; there is no API for it, and the caches are flushed below.

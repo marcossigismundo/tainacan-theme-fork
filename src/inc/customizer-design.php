@@ -62,6 +62,7 @@ function tainacan_interface_live_options() {
 		),
 		'list_columns'       => array( 'vars' => array( '--tt2-list-columns' ) ),
 		'list_ratio'         => array( 'vars' => array( '--tt2-list-ratio' ) ),
+		'card_title_lines'   => array( 'vars' => array( '--tt2-title-lines' ) ),
 		'drawer_width'       => array(
 			'vars' => array( '--tt2-d-width' ),
 			'unit' => 'px',
@@ -83,6 +84,8 @@ function tainacan_interface_live_options() {
 			'map'  => $fonts,
 		),
 		'header_stack'       => array( 'prefix' => 'tt2-header-' ),
+		'card_accent'        => array( 'prefix' => 'tt2-card-accent-' ),
+		'card_hover'         => array( 'prefix' => 'tt2-card-hover-' ),
 		'item_chips'         => array( 'prefix' => 'tt2-chips-' ),
 		'item_labels'        => array( 'prefix' => 'tt2-labels-' ),
 		'item_columns'       => array( 'prefix' => 'tt2-meta-columns-' ),
@@ -278,6 +281,15 @@ function tainacan_interface_option_rules() {
 	// The preview needs the switch of its feature on.
 	foreach ( array( 'drawer_mode', 'drawer_side', 'drawer_width', 'drawer_backdrop', 'drawer_media', 'drawer_meta_line', 'drawer_description', 'drawer_max_fields', 'drawer_open_label', 'drawer_open_new', 'head_surprise' ) as $key ) {
 		$rules[ $prefix . $key ][] = array( array( $prefix . 'item_drawer', array( '1' ) ) );
+	}
+	foreach ( array( 'side', 'title', 'relationships', 'terms', 'collection', 'order', 'per_thread', 'term_threads', 'sticky', 'hide_bottom' ) as $key ) {
+		$rules[ $prefix . 'aside_' . $key ] = array( array( array( $prefix . 'item_aside', array( '1' ) ) ) );
+	}
+
+	// With the side column taking its place, the section of related items is not on the page.
+	$related = array( array( array( $prefix . 'item_aside', array( '' ) ), array( $prefix . 'aside_hide_bottom', array( '' ) ) ) );
+	foreach ( array( 'enable_related_items_section', 'related_items_section_label', 'related_items_layout', 'related_items_order', 'related_items_max_columns_count', 'related_items_max_items_per_screen', 'related_items_gallery_max_height', 'related_items_gallery_thumbnail_size', 'related_items_thumbs_layout', 'related_items_hide_image_thumbnails' ) as $key ) {
+		$rules[ 'tainacan_single_item_' . $key ] = $related;
 	}
 
 	foreach ( array( 'tainacan_hide_site_title_on_header_banner', 'tainacan_featured_image_on_header_banner' ) as $id ) {

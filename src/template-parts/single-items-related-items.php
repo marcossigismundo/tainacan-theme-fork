@@ -27,7 +27,7 @@ if ( $is_gallery_layout && function_exists( 'tainacan_interface_get_item_gallery
 	$gallery_data_attributes = tainacan_interface_get_item_gallery_data_attributes();
 }
 
-if ( function_exists( 'tainacan_the_related_items_carousel' ) && get_theme_mod( 'tainacan_single_item_enable_related_items_section', true ) && tainacan_has_related_items() ) : ?>
+if ( function_exists( 'tainacan_the_related_items_carousel' ) && get_theme_mod( 'tainacan_single_item_enable_related_items_section', true ) && ! ( function_exists( 'tainacan_interface_aside_takes_related' ) && tainacan_interface_aside_takes_related() ) && tainacan_has_related_items() ) : ?>
 
 <div class="tainacan-single-post">
 

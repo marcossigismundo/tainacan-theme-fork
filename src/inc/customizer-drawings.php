@@ -45,6 +45,8 @@ function tainacan_interface_site_picture_keys() {
 		'list_columns',
 		'list_ratio',
 		'list_image',
+		'card_accent',
+		'card_hover',
 		'placeholder_style',
 		'drawer_side',
 		'drawer_media',
@@ -299,6 +301,18 @@ function tainacan_interface_site_drawing( $key, $choice ) {
 		case 'list_image:mosaic':
 			return $r( 28, 8, 19, 16, 'c o', 1.5 ) . $r( 49, 8, 19, 16, 'k o', 1.5 ) . $r( 28, 26, 19, 16, 'k o', 1.5 ) . $r( 49, 26, 19, 16, 'c o', 1.5 ) . $lines( 28, 48, 40, 1 );
 
+		case 'card_accent:side':
+			return $r( 18, 10, 60, 40, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 18, 10, 3, 40, 'c', 1.5 ) . $r( 26, 15, 46, 18, 's', 2 ) . $lines( 26, 38, 40, 2 );
+		case 'card_accent:top':
+			return $r( 18, 10, 60, 40, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 18, 10, 60, 3, 'c', 1.5 ) . $r( 23, 17, 50, 16, 's', 2 ) . $lines( 23, 38, 40, 2 );
+		case 'card_accent:none':
+			return $r( 18, 10, 60, 40, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 23, 15, 50, 18, 's', 2 ) . $lines( 23, 38, 40, 2 );
+
+		case 'card_hover:lift':
+			return $r( 21, 16, 54, 38, 'sh', 3 ) . $r( 20, 8, 56, 40, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 25, 13, 46, 18, 's', 2 ) . $lines( 25, 36, 36, 2 ) . '<path class="c" d="M84 22 l4 5 h-2.6 v7 h-2.8 v-7 h-2.6 z"/>';
+		case 'card_hover:ring':
+			return $r( 20, 10, 56, 40, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 18.5, 8.5, 59, 43, 'co', 4 ) . $r( 25, 15, 46, 18, 's', 2 ) . $lines( 25, 38, 36, 2 );
+
 		case 'placeholder_style:line':
 		case 'placeholder_style:original':
 			$tiles = array(
@@ -426,6 +440,7 @@ function tainacan_interface_section_maps() {
 		'drawer'        => array( 'list', array( 'drawer' ) ),
 		'item'          => array( 'item', array( 'title', 'metadata' ) ),
 		'document'      => array( 'item', array( 'document' ) ),
+		'aside'         => array( 'item', array( 'aside' ) ),
 		'related'       => array( 'item', array( 'related' ) ),
 		'item_nav'      => array( 'item', array( 'nav' ) ),
 		'hero'          => array( 'post', array( 'hero' ) ),
@@ -468,6 +483,7 @@ function tainacan_interface_section_map_parts( $page ) {
 			'share'    => array( 136, 19, 16, 5, '' ),
 			'document' => array( 8, 27, 98, 26, 's' ),
 			'metadata' => array( 8, 56, 98, 15, 's' ),
+			'aside'    => array( 110, 27, 42, 44, 's' ),
 			'related'  => array( 8, 74, 144, 5, 's' ),
 		),
 		'collections' => array(

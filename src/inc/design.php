@@ -301,6 +301,7 @@ function tainacan_interface_design_css() {
 		'--tt2-icon-size'                     => absint( tainacan_interface_opt( 'head_icon_size' ) ) . 'px',
 		'--tt2-list-columns'                  => absint( tainacan_interface_opt( 'list_columns' ) ),
 		'--tt2-list-ratio'                    => tainacan_interface_opt( 'list_ratio' ),
+		'--tt2-title-lines'                   => absint( tainacan_interface_opt( 'card_title_lines' ) ),
 		'--tt2-d-width'                       => absint( tainacan_interface_opt( 'drawer_width' ) ) . 'px',
 		'--tt2-d-accent'                      => $accent,
 		'--tainacan-secondary'                => $link,
@@ -353,8 +354,8 @@ function tainacan_interface_design_css() {
 }
 
 /**
- * The stylesheet of the design, after the theme's, so its rules win without
- * more specificity than they need.
+ * The stylesheet of the design, after the theme's and the highlight's, so its
+ * rules win without more specificity than they need.
  */
 function tainacan_interface_design_enqueue() {
 	$uri = get_template_directory_uri();
@@ -434,6 +435,8 @@ function tainacan_interface_design_body_class( $box_classes ) {
 	}
 	$box_classes[] = 'tt2-header-' . tainacan_interface_opt( 'header_stack' );
 	$box_classes[] = 'tt2-crumbs-' . tainacan_interface_opt( 'crumb_style' );
+	$box_classes[] = 'tt2-card-accent-' . tainacan_interface_opt( 'card_accent' );
+	$box_classes[] = 'tt2-card-hover-' . tainacan_interface_opt( 'card_hover' );
 	$box_classes[] = 'tt2-chips-' . tainacan_interface_opt( 'item_chips' );
 	$box_classes[] = 'tt2-labels-' . tainacan_interface_opt( 'item_labels' );
 	$box_classes[] = 'tt2-meta-columns-' . tainacan_interface_opt( 'item_columns' );

@@ -314,6 +314,10 @@ function tainacan_interface_the_item_heading() {
 	<div class="tt2-item-head tainacan-single-item-heading">
 		<h1 class="tt2-item-head__title"><?php the_title(); ?></h1>
 		<?php
+		if ( function_exists( 'tainacan_interface_the_item_identity' ) ) {
+			tainacan_interface_the_item_identity();
+		}
+
 		if ( tainacan_interface_opt( 'item_subtitle' ) ) {
 			$line = array( get_the_date() );
 			if ( $item instanceof \Tainacan\Entities\Item ) {
@@ -445,9 +449,13 @@ function tainacan_interface_modern_breadcrumb( $classic, $pagination = '' ) {
 }
 
 /**
- * Prints the metadata section of the item page.
+ * Prints the metadata section of the item page. With the side column on and
+ * threads for this item, the column prints it beside them.
  */
 function tainacan_interface_the_item_metadata() {
+	if ( function_exists( 'tainacan_interface_the_item_metadata_with_aside' ) && tainacan_interface_the_item_metadata_with_aside() ) {
+		return;
+	}
 	echo '<div class="tt2-item-body tt2-item-body--alone"><div class="tt2-item-body__main">';
 	get_template_part( 'template-parts/single-items-metadata' );
 	echo '</div></div>';
