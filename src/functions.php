@@ -373,6 +373,7 @@ require get_template_directory() . '/inc/item-files.php';
 require get_template_directory() . '/inc/item-highlight.php';
 require get_template_directory() . '/inc/item-aside.php';
 require get_template_directory() . '/inc/placeholders.php';
+require get_template_directory() . '/inc/terms-explorer.php';
 require get_template_directory() . '/inc/collection-pages.php';
 require get_template_directory() . '/inc/compat.php';
 require get_template_directory() . '/inc/child-theme.php';

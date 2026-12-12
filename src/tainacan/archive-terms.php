@@ -23,21 +23,7 @@ get_header();
 				)
 			);
 			?>
-			<ul class="tt2-terms-list">
-				<?php
-				echo wp_kses_post(
-					wp_list_categories(
-						array(
-							'taxonomy'   => 'tnc_tax_' . absint( get_the_ID() ),
-							'title_li'   => '',
-							'show_count' => true,
-							'hide_empty' => false,
-							'echo'       => false,
-						)
-					)
-				);
-				?>
-			</ul>
+			<?php get_template_part( 'template-parts/terms-explorer' ); ?>
 </main>
 
 <?php get_footer(); ?>
