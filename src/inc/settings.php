@@ -1404,6 +1404,93 @@ function tainacan_interface_opt( $key, $collection_id = null ) {
 }
 
 /**
+ * Ready-made combinations of the "Look and feel" section.
+ *
+ * @return array Slug => label and values.
+ */
+function tainacan_interface_presets() {
+	$presets = array(
+		'observatory' => array(
+			'label'  => __( 'Observatory (navy and violet)', 'tainacan-interface' ),
+			'values' => array(
+				'brand_color'     => '#1c355e',
+				'accent_color'    => '#5b4fcf',
+				'band_1'          => '#f5333f',
+				'band_2'          => '#f8961e',
+				'band_3'          => '#43aa8b',
+				'band_4'          => '#5bc0be',
+				'page_background' => '#f8f9fb',
+				'surface_color'   => '#ffffff',
+				'text_color'      => '#2b2f36',
+			),
+		),
+		'museum'      => array(
+			'label'  => __( 'Museum (wine and gold)', 'tainacan-interface' ),
+			'values' => array(
+				'brand_color'     => '#4a1525',
+				'accent_color'    => '#8c442c',
+				'band_1'          => '#8c1c34',
+				'band_2'          => '#b5812a',
+				'band_3'          => '#d9b46a',
+				'band_4'          => '#6b3f2a',
+				'page_background' => '#faf7f2',
+				'surface_color'   => '#ffffff',
+				'text_color'      => '#2f2723',
+			),
+		),
+		'archive'     => array(
+			'label'  => __( 'Archive (sepia and graphite)', 'tainacan-interface' ),
+			'values' => array(
+				'brand_color'     => '#33383d',
+				'accent_color'    => '#754e24',
+				'band_1'          => '#754e24',
+				'band_2'          => '#a07c4f',
+				'band_3'          => '#c9b08a',
+				'band_4'          => '#5e666d',
+				'page_background' => '#f6f3ec',
+				'surface_color'   => '#fffdf9',
+				'text_color'      => '#2e2b26',
+			),
+		),
+		'nature'      => array(
+			'label'  => __( 'Nature (forest and turquoise)', 'tainacan-interface' ),
+			'values' => array(
+				'brand_color'     => '#14433a',
+				'accent_color'    => '#187181',
+				'band_1'          => '#255f56',
+				'band_2'          => '#4f9d69',
+				'band_3'          => '#a3c15f',
+				'band_4'          => '#2cb4c1',
+				'page_background' => '#f4f8f5',
+				'surface_color'   => '#ffffff',
+				'text_color'      => '#22302c',
+			),
+		),
+		'contrast'    => array(
+			'label'  => __( 'High contrast', 'tainacan-interface' ),
+			'values' => array(
+				'brand_color'     => '#000000',
+				'accent_color'    => '#0039a6',
+				'band_1'          => '#000000',
+				'band_2'          => '#0039a6',
+				'band_3'          => '#000000',
+				'band_4'          => '#0039a6',
+				'page_background' => '#ffffff',
+				'surface_color'   => '#ffffff',
+				'text_color'      => '#000000',
+			),
+		),
+	);
+
+	/**
+	 * Ready-made combinations of the "Look and feel" section.
+	 *
+	 * @param array $presets Slug => array( label, values ).
+	 */
+	return (array) apply_filters( 'tainacan_interface_presets', $presets );
+}
+
+/**
  * Customizer panel, built from the schema.
  *
  * @param WP_Customize_Manager $wp_customize The Customizer object.
@@ -1429,7 +1516,7 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 			'tainacan_interface_opt_' . $id,
 			array(
 				'title'       => $section['title'],
-				'description' => $section['help'],
+				'description' => function_exists( 'tainacan_interface_section_intro' ) ? tainacan_interface_section_intro( $id, $section['help'] ) : $section['help'],
 				'panel'       => 'tainacan_interface_' . $section['panel'],
 				'priority'    => $priority,
 				'capability'  => 'edit_theme_options',
@@ -1465,7 +1552,36 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 		}
 	}
 
-	$order = 2;
+	// Not stored: its script writes the colors of the combination into the controls.
+	$wp_customize->add_setting(
+		'tainacan_interface_preset_picker',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => '',
+			'transport'         => 'postMessage',
+			'sanitize_callback' => '__return_empty_string',
+		)
+	);
+	$preset_choices = array( '' => __( 'Choose a combination…', 'tainacan-interface' ) );
+	foreach ( tainacan_interface_presets() as $slug => $preset ) {
+		$preset_choices[ $slug ] = $preset['label'];
+	}
+	$wp_customize->add_control(
+		'tainacan_interface_preset_picker',
+		array(
+			'type'        => 'select',
+			'section'     => 'tainacan_interface_opt_look',
+			'label'       => __( 'Ready-made colors', 'tainacan-interface' ),
+			'description' => __( 'Fills in the colors below; publish to keep them.', 'tainacan-interface' ),
+			'choices'     => $preset_choices,
+			'priority'    => 1,
+		)
+	);
+
+	$order    = 2;
+	$live     = function_exists( 'tainacan_interface_live_options' ) ? tainacan_interface_live_options() : array();
+	$pictures = function_exists( 'tainacan_interface_picture_options' ) ? tainacan_interface_picture_options() : array();
 	foreach ( tainacan_interface_settings_schema() as $key => $option ) {
 		$id = 'tainacan_interface_' . $key;
 		$wp_customize->add_setting(
@@ -1474,7 +1590,7 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 				'type'              => 'theme_mod',
 				'capability'        => 'edit_theme_options',
 				'default'           => $option['default'],
-				'transport'         => 'refresh',
+				'transport'         => isset( $live[ $key ] ) ? 'postMessage' : 'refresh',
 				'sanitize_callback' => 'tainacan_interface_opt_sanitize_setting',
 			)
 		);
@@ -1492,6 +1608,19 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 				$control['description'] = trim( $control['description'] . ' ' . __( 'Default of the site; a collection can choose another color on its form in Tainacan.', 'tainacan-interface' ) );
 			}
 			$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, $control ) );
+			continue;
+		}
+
+		if ( 'choice' === $option['type'] && isset( $pictures[ $key ] ) && class_exists( 'Tainacan_Interface_Picture_Control' ) ) {
+			$names = array();
+			foreach ( array_keys( $option['choices'] ) as $value ) {
+				$names[ $value ] = isset( $pictures[ $key ]['names'][ $value ] ) ? $pictures[ $key ]['names'][ $value ] : $option['choices'][ $value ];
+			}
+			$control['choices']        = $names;
+			$control['picture']        = $pictures[ $key ]['picture'];
+			$control['picture_values'] = $pictures[ $key ]['values'];
+			$control['per_collection'] = ! empty( $option['collection'] );
+			$wp_customize->add_control( new Tainacan_Interface_Picture_Control( $wp_customize, $id, $control ) );
 			continue;
 		}
 

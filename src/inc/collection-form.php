@@ -269,6 +269,9 @@ function tainacan_interface_cform_picture( $key, $choice ) {
 	}
 
 	if ( '' === $body ) {
+		$body = tainacan_interface_site_drawing( $key, $choice );
+	}
+	if ( '' === $body ) {
 		return '';
 	}
 	return '<svg viewBox="0 0 96 60" aria-hidden="true" focusable="false">' . tainacan_interface_cform_rect( 0, 0, 96, 60, 'pg', 4 ) . $body . '</svg>';
