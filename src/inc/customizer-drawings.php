@@ -46,6 +46,8 @@ function tainacan_interface_site_picture_keys() {
 		'list_ratio',
 		'list_image',
 		'placeholder_style',
+		'drawer_side',
+		'drawer_media',
 		'item_chips',
 		'item_labels',
 		'item_columns',
@@ -318,6 +320,18 @@ function tainacan_interface_site_drawing( $key, $choice ) {
 			}
 			return $out;
 
+		case 'drawer_side:right':
+			return $cards( 7, 7, 4, 3, 13 ) . $r( 58, 4.5, 34, 54, 'sh', 3 ) . $r( 60, 3, 34, 54, 'w', 3 ) . $r( 64, 8, 26, 16, 'k', 2 ) . $lines( 64, 29, 25, 4 );
+		case 'drawer_side:left':
+			return $cards( 41, 7, 4, 3, 13 ) . $r( 4, 4.5, 34, 54, 'sh', 3 ) . $r( 2, 3, 34, 54, 'w', 3 ) . $r( 6, 8, 26, 16, 'k', 2 ) . $lines( 6, 29, 25, 4 );
+
+		case 'drawer_media:contain':
+			return $r( 26, 3, 44, 54, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 30, 7, 36, 24, 's', 2 ) . $r( 39, 9, 18, 20, 'k', 1 ) . $lines( 30, 36, 34, 4 );
+		case 'drawer_media:cover':
+			return $r( 26, 3, 44, 54, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 30, 7, 36, 24, 'k', 2 ) . $lines( 30, 36, 34, 4 );
+		case 'drawer_media:none':
+			return $r( 26, 3, 44, 54, 'w', 3, ' stroke="#dfe3ea"' ) . $r( 30, 8, 30, 4, 't', 2 ) . $lines( 30, 18, 34, 7 );
+
 		case 'item_chips:colored':
 			return $r( 8, 12, 20, 2.4, 'm', 1.2 ) . $r( 34, 9, 18, 8, 'b1 o', 4 ) . $r( 55, 9, 22, 8, 'b2 o', 4 ) . $r( 8, 27, 20, 2.4, 'm', 1.2 ) . $r( 34, 24, 24, 8, 'b3 o', 4 ) . $r( 61, 24, 16, 8, 'b4 o', 4 ) . $r( 8, 42, 20, 2.4, 'm', 1.2 ) . $r( 34, 42, 46, 2.4, 't', 1.2 );
 		case 'item_chips:mono':
@@ -409,6 +423,7 @@ function tainacan_interface_section_maps() {
 		'items_search'  => array( 'list', array( 'search' ) ),
 		'filters'       => array( 'list', array( 'filters' ) ),
 		'pagination'    => array( 'list', array( 'pagination' ) ),
+		'drawer'        => array( 'list', array( 'drawer' ) ),
 		'item'          => array( 'item', array( 'title', 'metadata' ) ),
 		'document'      => array( 'item', array( 'document' ) ),
 		'related'       => array( 'item', array( 'related' ) ),
@@ -444,6 +459,7 @@ function tainacan_interface_section_map_parts( $page ) {
 			'filters'    => array( 8, 34, 36, 40, 's' ),
 			'cards'      => array( 48, 43, 104, 26, 's' ),
 			'pagination' => array( 48, 72, 104, 4, 's' ),
+			'drawer'     => array( 108, 10, 52, 72, '' ),
 		),
 		'item'        => array(
 			'crumb'    => array( 8, 13, 56, 3, 'm' ),

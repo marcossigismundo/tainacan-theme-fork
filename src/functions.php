@@ -367,6 +367,8 @@ require get_template_directory() . '/inc/customizer-drawings.php';
 require get_template_directory() . '/inc/customizer-pictures.php';
 require get_template_directory() . '/functions/class-tainacan-interface-textarea-readmore.php';
 require get_template_directory() . '/functions/breadcrumb.php';
+require get_template_directory() . '/inc/drawer-metadata-option.php';
+require get_template_directory() . '/inc/item-drawer.php';
 require get_template_directory() . '/inc/item-files.php';
 require get_template_directory() . '/inc/placeholders.php';
 require get_template_directory() . '/inc/collection-pages.php';

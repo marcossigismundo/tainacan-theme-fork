@@ -47,7 +47,7 @@ function tainacan_interface_is_list_page() {
 
 	/**
 	 * Whether the theme treats the current page as a Tainacan item list
-	 * (loads the placeholders and keeps the blog sidebar out).
+	 * (loads the preview drawer and the list skin).
 	 *
 	 * @param bool $is_list Detected value.
 	 */

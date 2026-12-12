@@ -57,7 +57,7 @@
 			surfaces();
 		},
 		accent: function (value) {
-			['--wp--preset--color--site-accent', '--wp--preset--color--default', '--tainacan-secondary', '--tainacan-interface--link-color', '--tainacan-block-primary'].forEach(function (name) { css(name, value); });
+			['--wp--preset--color--site-accent', '--wp--preset--color--default', '--tt2-d-accent', '--tainacan-secondary', '--tainacan-interface--link-color', '--tainacan-block-primary'].forEach(function (name) { css(name, value); });
 			css('--tt2-on-accent', isDark(value) ? '#ffffff' : '#111111');
 			css('--tainacan-primary', 'color-mix(in srgb, ' + value + ' 14%, #fff)');
 			css('--tainacan-interface--tooltip-color', 'color-mix(in srgb, ' + value + ' 18%, #fff)');

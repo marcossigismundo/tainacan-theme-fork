@@ -62,6 +62,10 @@ function tainacan_interface_live_options() {
 		),
 		'list_columns'       => array( 'vars' => array( '--tt2-list-columns' ) ),
 		'list_ratio'         => array( 'vars' => array( '--tt2-list-ratio' ) ),
+		'drawer_width'       => array(
+			'vars' => array( '--tt2-d-width' ),
+			'unit' => 'px',
+		),
 		'shadow'             => array(
 			'vars' => array( '--tt2-shadow' ),
 			'map'  => $shadows,
@@ -232,6 +236,16 @@ function tainacan_interface_option_rules() {
 		'head_desc_px'          => array( 'head_desc_width', array( 'custom' ) ),
 		'list_ratio'            => array( 'list_style', array( 'card' ) ),
 		'list_words'            => array( 'list_description', array( '1' ) ),
+		'drawer_side'           => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_width'          => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_backdrop'       => array( 'drawer_mode', array( 'overlay' ) ),
+		'drawer_media'          => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_meta_line'      => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_description'    => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_max_fields'     => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_open_label'     => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'drawer_open_new'       => array( 'drawer_mode', array( 'overlay', 'push' ) ),
+		'head_surprise'         => array( 'drawer_mode', array( 'overlay', 'push' ) ),
 		'blog_columns'          => array( 'blog_layout', array( 'grid' ) ),
 		'sidebar_width'         => array( 'sidebar_position', array( 'right', 'left' ) ),
 		'sidebar_sticky'        => array( 'sidebar_position', array( 'right', 'left' ) ),
@@ -260,6 +274,11 @@ function tainacan_interface_option_rules() {
 	);
 
 	$rules['tainacan_footer_color'] = array( array( array( $prefix . 'footer_style', array( 'classic' ) ) ) );
+
+	// The preview needs the switch of its feature on.
+	foreach ( array( 'drawer_mode', 'drawer_side', 'drawer_width', 'drawer_backdrop', 'drawer_media', 'drawer_meta_line', 'drawer_description', 'drawer_max_fields', 'drawer_open_label', 'drawer_open_new', 'head_surprise' ) as $key ) {
+		$rules[ $prefix . $key ][] = array( array( $prefix . 'item_drawer', array( '1' ) ) );
+	}
 
 	foreach ( array( 'tainacan_hide_site_title_on_header_banner', 'tainacan_featured_image_on_header_banner' ) as $id ) {
 		$rules[ $id ] = array( array( array( $prefix . 'hero_style', array( 'banner', 'plain' ) ) ) );

@@ -44,8 +44,8 @@ function tainacan_interface_query_flag( $key ) {
 /**
  * The URL, if it is an http(s) address on this site; empty string otherwise.
  *
- * Used for addresses that arrive in the request (the ?ref= of the item page)
- * and go back out in an href or to
+ * Used for addresses that arrive in the request (the ?ref= of the item page,
+ * the list address the drawer receives) and go back out in an href or to
  * url_to_postid(). Only control characters are stripped: a Tainacan list
  * address is percent-encoded and carries JSON, and both sanitize_text_field()
  * (drops %XX) and esc_url_raw() (drops quotes) would destroy it. The caller

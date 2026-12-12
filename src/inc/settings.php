@@ -25,7 +25,7 @@ function tainacan_interface_settings_panels() {
 	return array(
 		'style'  => array( __( 'Style of the site', 'tainacan-interface' ), __( 'Colors, fonts, shapes and buttons of every page', 'tainacan-interface' ), 'art' ),
 		'header' => array( __( 'Header, menu and footer', 'tainacan-interface' ), __( 'Top and bottom of every page, search, breadcrumb and social networks', 'tainacan-interface' ), 'menu-alt3' ),
-		'lists'  => array( __( 'Collections and item lists', 'tainacan-interface' ), __( 'The collections page, the collection header, cards and filters', 'tainacan-interface' ), 'grid-view' ),
+		'lists'  => array( __( 'Collections and item lists', 'tainacan-interface' ), __( 'The collections page, the collection header, cards, filters and the item preview', 'tainacan-interface' ), 'grid-view' ),
 		'item'   => array( __( 'Item page', 'tainacan-interface' ), __( 'Layout, metadata, document and related items', 'tainacan-interface' ), 'media-document' ),
 		'blog'   => array( __( 'Posts and pages', 'tainacan-interface' ), __( 'Top banner, page titles, list of posts, a post and the sidebar', 'tainacan-interface' ), 'admin-post' ),
 	);
@@ -61,6 +61,7 @@ function tainacan_interface_settings_sections() {
 		'items_search'  => $s( 'lists', __( 'Search and view modes', 'tainacan-interface' ), __( 'Search bar of the list, sorting and view modes', 'tainacan-interface' ), __( 'The bar above the items of a collection, a term or the repository.', 'tainacan-interface' ), 'collection' ),
 		'filters'       => $s( 'lists', __( 'Filters', 'tainacan-interface' ), __( 'Where the filters panel stays and how it opens', 'tainacan-interface' ), '', 'collection' ),
 		'pagination'    => $s( 'lists', __( 'Pagination', 'tainacan-interface' ), __( 'Items per page and page buttons', 'tainacan-interface' ), '', 'collection' ),
+		'drawer'        => $s( 'lists', __( 'Item preview', 'tainacan-interface' ), __( 'Side panel opened by a click on an item', 'tainacan-interface' ), __( 'The metadata it shows are chosen with "Show in the side drawer" on the form of each metadatum.', 'tainacan-interface' ), 'collection' ),
 		'item'          => $s( 'item', __( 'Layout and metadata', 'tainacan-interface' ), __( 'Position of the document, look of the metadata, sections', 'tainacan-interface' ), '', 'item' ),
 		'document'      => $s( 'item', __( 'Document and attachments', 'tainacan-interface' ), __( 'Gallery, PDF and file buttons', 'tainacan-interface' ), '', 'item' ),
 		'related'       => $s( 'item', __( 'Related items', 'tainacan-interface' ), __( 'Section at the end of the page', 'tainacan-interface' ), '', 'item' ),
@@ -842,6 +843,13 @@ function tainacan_interface_settings_schema() {
 			'default' => true,
 			'label'   => __( 'Number of items', 'tainacan-interface' ),
 		),
+		'head_surprise'         => array(
+			'section' => 'collection',
+			'type'    => 'bool',
+			'default' => true,
+			'label'   => __( '"Surprise me" button', 'tainacan-interface' ),
+			'help'    => __( 'Opens the preview of a random item of the page. Needs the item preview on.', 'tainacan-interface' ),
+		),
 		'head_share'            => array(
 			'section' => 'collection',
 			'type'    => 'bool',
@@ -984,6 +992,90 @@ function tainacan_interface_settings_schema() {
 				'line'     => __( 'A drawing of the kind of file over the Tainacan symbol, in neutral gray, with no text', 'tainacan-interface' ),
 				'original' => __( 'The gray pictures of the Tainacan plugin', 'tainacan-interface' ),
 			),
+		),
+
+		// Item preview.
+		'drawer_mode'           => array(
+			'section'    => 'drawer',
+			'type'       => 'choice',
+			'default'    => 'overlay',
+			'label'      => __( 'How it opens', 'tainacan-interface' ),
+			'collection' => true,
+			'choices'    => array(
+				'overlay' => __( 'Over the list, which keeps its size', 'tainacan-interface' ),
+				'push'    => __( 'Beside the list, which makes room', 'tainacan-interface' ),
+				'off'     => __( 'Do not open: a click goes to the item page', 'tainacan-interface' ),
+			),
+		),
+		'drawer_side'           => array(
+			'section' => 'drawer',
+			'type'    => 'choice',
+			'default' => 'right',
+			'label'   => __( 'Side', 'tainacan-interface' ),
+			'choices' => array(
+				'right' => __( 'Right', 'tainacan-interface' ),
+				'left'  => __( 'Left', 'tainacan-interface' ),
+			),
+		),
+		'drawer_width'          => array(
+			'section' => 'drawer',
+			'type'    => 'range',
+			'default' => 480,
+			'min'     => 340,
+			'max'     => 820,
+			'step'    => 10,
+			'label'   => __( 'Width (px)', 'tainacan-interface' ),
+		),
+		'drawer_backdrop'       => array(
+			'section' => 'drawer',
+			'type'    => 'bool',
+			'default' => false,
+			'label'   => __( 'Darken the page behind', 'tainacan-interface' ),
+		),
+		'drawer_media'          => array(
+			'section' => 'drawer',
+			'type'    => 'choice',
+			'default' => 'contain',
+			'label'   => __( 'Image', 'tainacan-interface' ),
+			'choices' => array(
+				'contain' => __( 'Whole image', 'tainacan-interface' ),
+				'cover'   => __( 'Filling the box', 'tainacan-interface' ),
+				'none'    => __( 'No image', 'tainacan-interface' ),
+			),
+		),
+		'drawer_meta_line'      => array(
+			'section' => 'drawer',
+			'type'    => 'bool',
+			'default' => true,
+			'label'   => __( 'Line with the collection, the kind of document and the number of files', 'tainacan-interface' ),
+		),
+		'drawer_description'    => array(
+			'section' => 'drawer',
+			'type'    => 'bool',
+			'default' => true,
+			'label'   => __( 'Description', 'tainacan-interface' ),
+		),
+		'drawer_max_fields'     => array(
+			'section' => 'drawer',
+			'type'    => 'range',
+			'default' => 12,
+			'min'     => 0,
+			'max'     => 30,
+			'step'    => 1,
+			'label'   => __( 'Metadata at most', 'tainacan-interface' ),
+		),
+		'drawer_open_label'     => array(
+			'section' => 'drawer',
+			'type'    => 'text',
+			'default' => '',
+			'label'   => __( 'Text of the button that opens the item', 'tainacan-interface' ),
+			'help'    => __( 'Empty: "Open item".', 'tainacan-interface' ),
+		),
+		'drawer_open_new'       => array(
+			'section' => 'drawer',
+			'type'    => 'bool',
+			'default' => false,
+			'label'   => __( 'Open the item in a new tab', 'tainacan-interface' ),
 		),
 
 		// Item page.
@@ -1507,7 +1599,7 @@ function tainacan_interface_presets() {
  * @param WP_Customize_Manager $wp_customize The Customizer object.
  */
 function tainacan_interface_settings_customize( $wp_customize ) {
-	$rule     = __( 'These are the defaults of the whole site. Colors, collection header and item page can also be chosen for one collection, on its form in Tainacan (Settings > Look of this collection on the site): what a collection chooses there prevails for it, and what it leaves "As the site" follows these options.', 'tainacan-interface' );
+	$rule     = __( 'These are the defaults of the whole site. Colors, collection header, item preview and item page can also be chosen for one collection, on its form in Tainacan (Settings > Look of this collection on the site): what a collection chooses there prevails for it, and what it leaves "As the site" follows these options.', 'tainacan-interface' );
 	$priority = 21;
 	foreach ( tainacan_interface_settings_panels() as $id => $panel ) {
 		$wp_customize->add_panel(
@@ -1556,9 +1648,10 @@ function tainacan_interface_settings_customize( $wp_customize ) {
 	}
 
 	// The options that came from the original theme go after the new ones of the
-	// same section.
+	// same section; the switch of a feature stays on top of its options.
+	$switches = array( 'tainacan_interface_item_drawer' );
 	foreach ( $wp_customize->controls() as $control ) {
-		if ( 0 === strpos( $control->section, 'tainacan_interface_opt_' ) ) {
+		if ( 0 === strpos( $control->section, 'tainacan_interface_opt_' ) && ! in_array( $control->id, $switches, true ) ) {
 			$control->priority += 200;
 		}
 	}

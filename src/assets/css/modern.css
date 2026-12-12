@@ -646,6 +646,12 @@ body.tt2-modern.tt2-lists-full #tainacan-items-page,
 body.tt2-modern.tt2-lists-full .theme-items-list { max-width: var(--tt2-width); margin-inline: auto; padding-inline: clamp(8px, 2vw, 28px); box-sizing: border-box; }
 body.tt2-modern .theme-items-list { background: var(--tt2-surface) !important; border-radius: var(--tt2-radius); box-shadow: var(--tt2-shadow); }
 
+/* The drawer beside the list: the margins that center the list give way to the one that makes room. */
+@media (min-width: 1100px) {
+	body.tt2-modern.tt2-lists-full.tt2-drawer-open:not(.tt2-drawer-over) #tainacan-items-page { width: calc(100% - var(--tt2-d-width)); margin-right: var(--tt2-d-width); margin-left: 0; }
+	body.tt2-modern.tt2-lists-full.tt2-drawer-open.tt2-drawer-side-left:not(.tt2-drawer-over) #tainacan-items-page { width: calc(100% - var(--tt2-d-width)); margin-right: 0; margin-left: var(--tt2-d-width); }
+}
+
 /*
  * Tablets. Tainacan gives the side filters 20% of the width with 32px inside on each side, and the list
  * at most 80%: on a 820px tablet the filters had 90px for their text, and a panel with a margin pushed the
@@ -669,6 +675,72 @@ body.tt2-modern .theme-items-list { background: var(--tt2-surface) !important; b
 body.tt2-modern .search-control { min-width: 0; }
 body.tt2-modern .search-control > .search-control-item { min-width: 0; max-width: 100%; }
 body.tt2-modern .search-control select { min-width: 0; max-width: 100%; }
+
+/* ---------- Item preview ---------- */
+
+.tt2-drawer--modern { font-family: var(--tt2-font-ui, inherit); font-size: 0.9375rem; }
+/* The drawer's own defaults follow the theme's old link color; here, the settings. */
+.tt2-drawer.tt2-drawer--modern {
+	--tt2-d-accent: var(--tt2-accent);
+	--tt2-d-ink: var(--tt2-text);
+	--tt2-d-muted: var(--tt2-muted);
+	--tt2-d-line: var(--tt2-line);
+	--tt2-d-soft: var(--tt2-soft);
+	background: var(--tt2-surface);
+	color: var(--tt2-text);
+}
+.tt2-drawer--modern .tt2-drawer__head { padding: 12px 14px 12px 20px; }
+.tt2-drawer--modern .tt2-drawer__btn { border-color: transparent; background: transparent; }
+.tt2-drawer--modern .tt2-drawer__btn:hover { background: var(--tt2-d-soft); }
+.tt2-drawer--modern .tt2-drawer__body { padding: 0 20px 84px; overscroll-behavior: contain; }
+.tt2-drawer--modern .tt2-drawer__media {
+	margin: 0 -20px 16px !important;
+	padding: 20px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: linear-gradient(180deg, var(--tt2-d-soft), transparent) !important;
+}
+.tt2-drawer--modern .tt2-drawer__media:empty { display: none; }
+.tt2-drawer--modern .tt2-drawer__cover { display: block; width: 100%; max-height: 42vh; object-fit: contain; border-radius: 12px; }
+.tt2-drawer--cover .tt2-drawer__cover { object-fit: cover; aspect-ratio: 3 / 2; }
+.tt2-drawer--modern .tt2-drawer__meta-line { margin: 0 0 8px; color: var(--tt2-d-muted); font-size: 0.8125rem; }
+.tt2-drawer--modern .tt2-drawer__title.tt2-drawer__title {
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--tt2-ink, #1c355e);
+	font-family: var(--tt2-font-heading, inherit);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	outline: 0;
+}
+.tt2-drawer--modern .tt2-drawer__fields { display: grid; grid-template-columns: minmax(90px, 30%) minmax(0, 1fr); gap: 10px 14px; margin: 0 0 16px; padding: 0; border: 0; }
+.tt2-drawer--modern .tt2-drawer__fields dt { margin: 0; padding-top: 3px; color: var(--tt2-d-muted); font-size: 0.8125rem; font-weight: 400; line-height: 1.35; text-transform: none; letter-spacing: 0; }
+.tt2-drawer--modern .tt2-drawer__fields dd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 6px; margin: 0; min-width: 0; font-size: 0.875rem; }
+.tt2-drawer--modern .tt2-drawer__fields dd:has(a[data-linkto="term"]) .multivalue-separator { display: none; }
+.tt2-drawer--modern .tt2-drawer__fields dd a[data-linkto="term"],
+.tt2-drawer--modern .tt2-drawer__fields dd.tt2-chip-value { display: inline-block; width: fit-content; padding: 2px 12px; border-radius: 999px; line-height: 1.5; text-decoration: none; background: var(--tt2-tint-1, #ece9fb); color: var(--tt2-tint-1-ink, #4638b3); }
+.tt2-drawer--modern .tt2-drawer__fields dd:nth-of-type(4n + 2) a[data-linkto="term"],
+.tt2-drawer--modern .tt2-drawer__fields dd.tt2-chip-value:nth-of-type(4n + 2) { background: var(--tt2-tint-2, #e3f4ee); color: var(--tt2-tint-2-ink, #1b6a53); }
+.tt2-drawer--modern .tt2-drawer__fields dd:nth-of-type(4n + 3) a[data-linkto="term"],
+.tt2-drawer--modern .tt2-drawer__fields dd.tt2-chip-value:nth-of-type(4n + 3) { background: var(--tt2-tint-3, #fdeee6); color: var(--tt2-tint-3-ink, #a24a22); }
+.tt2-drawer--modern .tt2-drawer__fields dd:nth-of-type(4n) a[data-linkto="term"],
+.tt2-drawer--modern .tt2-drawer__fields dd.tt2-chip-value:nth-of-type(4n) { background: var(--tt2-tint-4, #e6f1fa); color: var(--tt2-tint-4-ink, #1f5f8f); }
+.tt2-drawer--modern .tt2-drawer__description { margin: 0; color: var(--tt2-text, #333); font-family: var(--tt2-font-reading, inherit); line-height: 1.6; }
+.tt2-drawer--modern .tt2-drawer__foot { position: absolute; left: 20px; bottom: 18px; padding: 0; border: 0; background: none; }
+.tt2-drawer--modern .tt2-drawer__open {
+	display: inline-flex;
+	padding: 10px 22px;
+	border-radius: 999px;
+	background: var(--tt2-fill, var(--tt2-d-accent)) !important;
+	color: var(--tt2-on-fill, var(--tt2-on-accent, #fff)) !important;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--tt2-d-accent) 70%, transparent);
+}
+.tt2-drawer--modern .tt2-drawer__open:hover { filter: brightness(1.1); }
 
 /* ---------- Item page ---------- */
 

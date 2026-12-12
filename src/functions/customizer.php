@@ -64,3 +64,4 @@ require get_template_directory() . '/functions/customizer/tainacan-items-page-pa
 require get_template_directory() . '/functions/customizer/footer-info.php';
 require get_template_directory() . '/functions/customizer/social-share.php';
 require get_template_directory() . '/functions/customizer/posts-list.php';
+require get_template_directory() . '/functions/customizer/tainacan-interface-features.php';

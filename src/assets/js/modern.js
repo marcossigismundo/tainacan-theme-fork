@@ -1,7 +1,7 @@
 /**
- * Small behaviors of the new design: the field that finds a collection, the
- * number of fields of each metadata section, the short values of the record as
- * capsules.
+ * Small behaviors of the new design: the field that finds a collection,
+ * "Surprise me", the number of fields of each metadata section, the short values
+ * of the record as capsules.
  */
 (function () {
 	'use strict';
@@ -101,6 +101,35 @@
 		});
 	}
 
+	// The list is drawn by Tainacan after the page loads: the button appears when there are items to choose from.
+	function surprise() {
+		var button = document.querySelector('[data-tt2-surprise]');
+		if (!button || !window.tainacanInterfaceDrawer) { return; }
+
+		function items() {
+			return document.querySelectorAll('[data-tainacan-item-id]');
+		}
+
+		var tries = 0;
+		var timer = setInterval(function () {
+			tries++;
+			if (items().length) {
+				button.hidden = false;
+				clearInterval(timer);
+			} else if (tries > 40) {
+				clearInterval(timer);
+			}
+		}, 500);
+
+		button.addEventListener('click', function () {
+			var list = items();
+			if (!list.length) { return; }
+			var element = list[Math.floor(Math.random() * list.length)];
+			var link = element.querySelector('a[href]') || element;
+			link.click();
+		});
+	}
+
 	function sectionCounts() {
 		document.querySelectorAll('.tt2-section').forEach(function (section) {
 			var slot = section.querySelector('.tt2-section__count');
@@ -134,6 +163,7 @@
 
 	function start() {
 		collectionsFilter();
+		surprise();
 		sectionCounts();
 		chips();
 	}

@@ -148,7 +148,8 @@ function tainacan_interface_tint( $hex, $amount ) {
 }
 
 /**
- * The filled surfaces that carry text (buttons, the current page of a list, a capsule under the pointer). When the accent
+ * The filled surfaces that carry text (buttons, the open button of the drawer,
+ * the current page of a list, a capsule under the pointer). When the accent
  * reads with white or Blue 5 (4.5:1), it fills them as it is. Otherwise they
  * take a tint of the accent with Blue 5 text and the accent as the border:
  * with Green 2 (#25a189), a light green near Green 1 of the brand manual
@@ -300,6 +301,8 @@ function tainacan_interface_design_css() {
 		'--tt2-icon-size'                     => absint( tainacan_interface_opt( 'head_icon_size' ) ) . 'px',
 		'--tt2-list-columns'                  => absint( tainacan_interface_opt( 'list_columns' ) ),
 		'--tt2-list-ratio'                    => tainacan_interface_opt( 'list_ratio' ),
+		'--tt2-d-width'                       => absint( tainacan_interface_opt( 'drawer_width' ) ) . 'px',
+		'--tt2-d-accent'                      => $accent,
 		'--tainacan-secondary'                => $link,
 		'--tainacan-primary'                  => 'color-mix(in srgb, ' . $accent . ' 14%, #fff)',
 		'--tainacan-interface--link-color'    => $link,

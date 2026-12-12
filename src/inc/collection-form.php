@@ -77,6 +77,18 @@ function tainacan_interface_cform_groups() {
 				),
 			),
 		),
+		'list'   => array(
+			'title'   => __( 'List of items', 'tainacan-interface' ),
+			'hint'    => __( 'What a click on an item of the list does.', 'tainacan-interface' ),
+			'section' => 'drawer',
+			'options' => array(
+				'drawer_mode' => array(
+					'overlay' => __( 'Preview over the list', 'tainacan-interface' ),
+					'push'    => __( 'Preview beside the list', 'tainacan-interface' ),
+					'off'     => __( 'Go to the item page', 'tainacan-interface' ),
+				),
+			),
+		),
 		'item'   => array(
 			'title'   => __( 'Item page', 'tainacan-interface' ),
 			'hint'    => __( 'Where the document and the record go, and how the metadata sections are shown.', 'tainacan-interface' ),
@@ -233,6 +245,16 @@ function tainacan_interface_cform_picture( $key, $choice ) {
 			break;
 		case 'head_desc_width:custom':
 			$body = $r( 30, 6, 36, 4.5, 't', 2 ) . $r( 16, 15, 64, 22, 's', 3 ) . $lines( 21, 21, 54, 3 ) . $r( 16, 41, 64, 2, 'c', 1 ) . $r( 14, 38.5, 2, 7, 'c', 1 ) . $r( 80, 38.5, 2, 7, 'c', 1 ) . $cards( 8, 48, 5, 1, 9 );
+			break;
+
+		case 'drawer_mode:overlay':
+			$body = $cards( 7, 7, 5, 3, 13 ) . $r( 54, 4.5, 37, 54, 'sh', 3 ) . $r( 56, 3, 37, 54, 'w', 3 ) . $r( 60, 8, 29, 18, 'k', 2 ) . $lines( 60, 31, 28, 4 );
+			break;
+		case 'drawer_mode:push':
+			$body = $cards( 6, 7, 3, 3, 13 ) . $r( 54, 3, 38, 54, 'w', 3, ' stroke="#cfd5de" stroke-width="1"' ) . $r( 58, 8, 30, 18, 'k', 2 ) . $lines( 58, 31, 29, 4 );
+			break;
+		case 'drawer_mode:off':
+			$body = $cards( 7, 7, 5, 3, 13 ) . '<circle class="c" cx="27" cy="28" r="7"/><path d="M24 28 h6 m-2.5 -2.5 l2.5 2.5 l-2.5 2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
 			break;
 
 		case 'item_layout:stacked':

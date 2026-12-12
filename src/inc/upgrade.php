@@ -180,6 +180,7 @@ function tainacan_interface_import_settings( $previous ) {
 	}
 	unset( $imported['tainacan_interface_design'] );
 	update_option( 'theme_mods_' . get_stylesheet(), $imported );
+	tainacan_interface_rename_working_meta();
 
 	// Additional CSS is a post named after the stylesheet: it needs its own copy.
 	$css = wp_get_custom_css( $previous );
@@ -377,6 +378,7 @@ function tainacan_interface_on_update() {
 	if ( false === $seen ) {
 		$mods    = get_theme_mods();
 		$renamed = tainacan_interface_rename_working_mods( is_array( $mods ) ? $mods : array() );
+		tainacan_interface_rename_working_meta();
 		if ( $renamed !== $mods ) {
 			update_option( 'theme_mods_' . get_stylesheet(), $renamed );
 		}
@@ -529,6 +531,31 @@ function tainacan_interface_rename_working_mods( $mods ) {
 }
 
 /**
+ * Metadatum option of the 2.x working name ("show in the side drawer") under
+ * its 3.0 key. Runs once per site.
+ *
+ * @return bool Whether any option was renamed.
+ */
+function tainacan_interface_rename_working_meta() {
+	global $wpdb;
+	$renamed = 0;
+	foreach ( array(
+		'tema_tainacan_drawer' => 'tainacan_interface_drawer',
+	) as $old => $new ) {
+		// One UPDATE renames every row of a key; the meta API would read and rewrite each metadatum post. Runs once, on the first request of 3.0.
+		$renamed += (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_key = %s WHERE meta_key = %s", $new, $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk rename of a meta key, once per site; there is no API for it, and the caches are flushed below.
+	}
+	if ( $renamed > 0 ) {
+		if ( wp_cache_supports( 'flush_group' ) ) {
+			wp_cache_flush_group( 'post_meta' );
+		} else {
+			wp_cache_flush();
+		}
+	}
+	return $renamed > 0;
+}
+
+/**
  * Notice to administrators after an update from an earlier version: the site
  * now has the new design, and this is where to adjust it.
  */
@@ -541,7 +568,7 @@ function tainacan_interface_new_design_notice() {
 	?>
 	<div class="notice notice-info">
 		<p><strong><?php esc_html_e( 'Tainacan Interface has a new design.', 'tainacan-interface' ); ?></strong></p>
-		<p><?php esc_html_e( 'A new collection header, breadcrumb, list of collections and item page, all adjustable in Appearance > Customize > Tainacan Interface.', 'tainacan-interface' ); ?></p>
+		<p><?php esc_html_e( 'A new collection header, breadcrumb, list of collections, item preview and item page, all adjustable in Appearance > Customize > Tainacan Interface.', 'tainacan-interface' ); ?></p>
 		<p>
 			<a class="button button-primary" href="<?php echo esc_url( $customize ); ?>"><?php esc_html_e( 'Adjust the design', 'tainacan-interface' ); ?></a>
 			<a class="button" href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss', 'tainacan-interface' ); ?></a>

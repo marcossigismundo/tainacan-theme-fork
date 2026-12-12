@@ -149,9 +149,10 @@ function tainacan_interface_the_page_header( $args ) {
 
 				$item_count    = (int) $args['count'];
 				$show_count    = $item_count >= 0 && tainacan_interface_opt( 'head_count' );
+				$show_surprise = function_exists( 'tainacan_interface_drawer_enabled' ) && tainacan_interface_drawer_enabled() && tainacan_interface_opt( 'head_surprise' ) && 'off' !== tainacan_interface_opt( 'drawer_mode', $collection_id );
 				$show_share    = '' !== $args['share_url'] && tainacan_interface_opt( 'head_share' );
 
-				if ( $show_count || $show_share || '' !== $extra ) :
+				if ( $show_count || $show_surprise || $show_share || '' !== $extra ) :
 					?>
 					<div class="tt2-head__actions">
 						<?php if ( $show_count ) : ?>
@@ -166,6 +167,9 @@ function tainacan_interface_the_page_header( $args ) {
 								);
 								?>
 							</span>
+						<?php endif; ?>
+						<?php if ( $show_surprise ) : ?>
+							<button type="button" class="tt2-pill-button" data-tt2-surprise hidden><?php esc_html_e( 'Surprise me', 'tainacan-interface' ); ?></button>
 						<?php endif; ?>
 						<?php if ( $show_share ) : ?>
 							<details class="tt2-share">
